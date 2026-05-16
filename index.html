@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Friday Mini AI</title>
+
+  <style>
+    body{
+      background:black;
+      color:white;
+      font-family:Arial;
+      text-align:center;
+      padding-top:50px;
+    }
+
+    #chatbox{
+      width:80%;
+      max-width:400px;
+      margin:auto;
+      background:#111;
+      padding:20px;
+      border-radius:15px;
+    }
+
+    input{
+      width:70%;
+      padding:10px;
+      border:none;
+      border-radius:10px;
+    }
+
+    button{
+      padding:10px;
+      border:none;
+      border-radius:10px;
+      background:cyan;
+      font-weight:bold;
+    }
+
+    #response{
+      margin-top:20px;
+      color:lime;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="chatbox">
+    <h1>Friday Mini AI</h1>
+
+    <input id="userInput" placeholder="Ask me something">
+    <button onclick="talk()">Send</button>
+
+    <p id="response"></p>
+  </div>
+
+  <script>
+    function talk(){
+
+      let input =
+      document.getElementById("userInput").value.toLowerCase();
+
+      let response = "";
+
+      if(input.includes("hello")){
+        response = "Hello, I am Friday.";
+      }
+
+      else if(input.includes("your name")){
+        response = "My name is Friday Mini AI.";
+      }
+
+      else if(input.includes("time")){
+        response = new Date().toLocaleTimeString();
+      }
+
+      else if(input.includes("date")){
+        response = new Date().toDateString();
+      }
+
+      else{
+        response = "I am still learning.";
+      }
+
+      document.getElementById("response").innerText = response;
+    }
+  </script>
+
+</body>
+</html>
